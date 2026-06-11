@@ -7,15 +7,16 @@ const PROD_URL = 'https://creartemotion.com'
 const normalizeUrl = (url) => url.replace(/\/+$/, '')
 const siteUrl = normalizeUrl(process.env.SITE_URL || process.env.URL || PROD_URL)
 const isProd = siteUrl === PROD_URL
+const today = new Date().toISOString().slice(0, 10)
 
 const sitemapEntries = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
+  { path: '/sesiones', changefreq: 'weekly', priority: '0.95' },
   { path: '/acerca-de-mi', changefreq: 'monthly', priority: '0.8' },
-  { path: '/sesiones', changefreq: 'monthly', priority: '0.9' },
-  { path: '/reflexiones', changefreq: 'monthly', priority: '0.7' },
-  { path: '/cuerpos', changefreq: 'yearly', priority: '0.5' },
-  { path: '/control', changefreq: 'yearly', priority: '0.5' },
-  { path: '/carta-al-psicoanalisis', changefreq: 'yearly', priority: '0.5' }
+  { path: '/reflexiones', changefreq: 'monthly', priority: '0.75' },
+  { path: '/carta-al-psicoanalisis', changefreq: 'yearly', priority: '0.55' },
+  { path: '/control', changefreq: 'yearly', priority: '0.55' },
+  { path: '/cuerpos', changefreq: 'yearly', priority: '0.55' }
 ]
 
 const buildSitemap = () => {
@@ -30,6 +31,7 @@ const buildSitemap = () => {
       return [
         '  <url>',
         `    <loc>${loc}</loc>`,
+        `    <lastmod>${entry.lastmod || today}</lastmod>`,
         `    <changefreq>${entry.changefreq}</changefreq>`,
         `    <priority>${entry.priority}</priority>`,
         '  </url>'

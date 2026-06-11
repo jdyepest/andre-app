@@ -27,17 +27,98 @@
       "jobTitle": "Clinical psychologist"
     },
     "home": {
-      "title": "Psychologist in Cali | Psychoanalytic Therapy Online & In-Person | Andrea Narváez",
-      "description": "Psychoanalytic psychologist with a gender-informed approach. In-person therapy in Cali and online sessions for anxiety, grief, relationships, and life transitions.",
-      "keywords": "psychologist Cali, psychoanalytic therapy, online therapy, in-person therapy, mental health, anxiety, grief, self-esteem, couples therapy",
-      "ogImage": "/assets/therapy.jpg"
+      "title": "Psychologist in Cali | In-Person and Online Psychoanalytic Therapy | Andrea Narváez",
+      "description": "Clinical psychologist in Cali with a psychoanalytic and gender-informed approach. Book in-person sessions in Cali or online therapy for anxiety, grief, relationship issues, and life transitions.",
+      "keywords": "psychologist in Cali, psychologist Cali, psychoanalysis Cali, psychology appointments in Cali, in-person therapy Cali, online therapy Colombia, psychoanalytic psychotherapy",
+      "ogImage": "/assets/therapy.jpg",
+      "faq": [
+        {
+          "question": "Do you offer in-person sessions in Cali?",
+          "answer": "Yes. I provide in-person sessions in Cali and also online sessions for people in other cities and countries."
+        },
+        {
+          "question": "Do you work with a psychoanalytic approach?",
+          "answer": "Yes. Sessions are based on psychoanalytic psychotherapy and tailored to each person’s history, symptoms, and goals."
+        },
+        {
+          "question": "How can I book a psychology appointment in Cali?",
+          "answer": "You can contact me via WhatsApp to schedule your first session, review availability, and choose in-person or online modality."
+        }
+      ]
     },
     "sessions": {
-      "title": "Therapy Sessions | In-Person and Online in Cali | Andrea Narváez",
-      "description": "Personalized psychoanalytic therapy sessions with flexible schedules. Support for anxiety, stress, grief, relationships, and major life decisions.",
-      "keywords": "therapy sessions, psychotherapy Cali, online therapy Colombia, in-person therapy Cali, psychoanalysis, anxiety, stress, grief",
+      "title": "Psychology Appointments in Cali | In-Person and Online Therapy | Andrea Narváez",
+      "description": "Book psychology appointments in Cali with a psychoanalytic approach. In-person sessions in Cali and online therapy with flexible scheduling and personalized clinical support.",
+      "keywords": "psychology appointments in Cali, psychologist Cali, psychoanalysis Cali, in-person therapy Cali, online therapy Colombia, psychotherapy sessions",
       "serviceType": "Psychoanalytic psychotherapy",
-      "ogImage": "/assets/imagen_sesiones_3.jpg"
+      "ogImage": "/assets/imagen_sesiones_3.jpg",
+      "faq": [
+        {
+          "question": "Where are your in-person sessions in Cali?",
+          "answer": "In-person sessions take place in a private and calm office in Cali. Online sessions are also available."
+        },
+        {
+          "question": "Can I start online therapy if I live outside Cali?",
+          "answer": "Yes. I support people from other Colombian cities and abroad through online sessions with the same clinical framework."
+        },
+        {
+          "question": "Do you provide psychoanalytic therapy in Cali?",
+          "answer": "Yes. The process is psychoanalytic and adapted to each person, their context, and their moment of life."
+        },
+        {
+          "question": "How do I schedule my first session?",
+          "answer": "Send a WhatsApp message to check availability, modality, and fees. We then confirm your first appointment."
+        }
+      ]
+    },
+    "defaultOgImage": "/assets/therapy.jpg",
+    "organization": {
+      "name": "CreartTerapia",
+      "description": "Psychoanalytic psychotherapy in Cali and online for adults, adolescents, and couples.",
+      "telephone": "+57 318 739 2384",
+      "email": "crear.emotion.1998{'@'}gmail.com",
+      "city": "Cali",
+      "region": "Valle del Cauca",
+      "country": "CO",
+      "countryLabel": "Colombia",
+      "priceRange": "$$"
+    },
+    "about": {
+      "title": "About Me | Clinical and Psychoanalytic Psychologist in Cali | Andrea Narváez",
+      "description": "Learn about Andrea Narváez’s clinical background, education, and professional experience as a psychologist in Cali with a psychoanalytic approach.",
+      "keywords": "clinical psychologist Cali, psychoanalytic psychologist Cali, psychologist profile Cali, psychology training Cali",
+      "ogImage": "/assets/andre_pintura.jpg"
+    },
+    "reflections": {
+      "title": "Psychology and Psychoanalysis Reflections | Andrea Narváez",
+      "description": "Clinical reflections on psychology, the body, desire, and contemporary distress from a psychoanalytic perspective.",
+      "keywords": "psychology reflections, psychoanalysis articles, clinical writing psychology",
+      "ogImage": "/assets/DKS2.jpg"
+    },
+    "reflection": {
+      "title": "Clinical Reflection | Andrea Narváez",
+      "titleSuffix": "Clinical Reflection",
+      "description": "Clinical and psychoanalytic reflection article about subjectivity, body, relationships, and emotional distress.",
+      "keywords": "clinical reflection, psychoanalysis article, clinical psychology",
+      "ogImage": "/assets/refle3.jpg"
+    },
+    "bodies": {
+      "title": "Bodies and Their Nuances | Psychoanalytic Reflection",
+      "description": "Reflection on body, subjectivity, and desire from a psychoanalytic and clinical perspective.",
+      "keywords": "body and psychoanalysis, body psychology, psychoanalytic reflection",
+      "ogImage": "/assets/refle3.jpg"
+    },
+    "control": {
+      "title": "Control | Psychological and Psychoanalytic Reflection",
+      "description": "Clinical reflection about control, self-demand, and emotional regulation in everyday life.",
+      "keywords": "emotional control reflection, psychoanalysis and control, psychology article",
+      "ogImage": "/assets/refle3.jpg"
+    },
+    "carta": {
+      "title": "Letter to Psychoanalysis | Andrea Narváez",
+      "description": "A personal letter and reflection about psychoanalysis, clinical listening, and therapeutic process.",
+      "keywords": "letter to psychoanalysis, psychoanalytic writing, clinical reflection",
+      "ogImage": "/assets/reflection.jpg"
     }
   },
   "alts": {
@@ -52,7 +133,10 @@
     "socialFacebook": "Facebook",
     "socialInstagram": "Instagram",
     "socialEmail": "Email",
-    "socialWhatsApp": "WhatsApp"
+    "socialWhatsApp": "WhatsApp",
+    "aboutHero": "Lavender field in Cali",
+    "aboutPortrait": "Professional portrait of Andrea Narváez",
+    "reflectionsHero": "Art collage for psychoanalytic reflections"
   },
   "landing": {
     "heroKicker": "Psychology · Psychoanalysis · Well-being",

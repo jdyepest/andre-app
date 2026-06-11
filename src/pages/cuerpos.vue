@@ -17,10 +17,69 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Navbar from '~/components/Navbar.vue'
 import { useContentData } from '~/composables/useContentData'
+import { usePageSeo } from '~/composables/usePageSeo'
 
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 const { contentData } = useContentData(locale)
 const page = computed(() => contentData.value.bodies)
+
+const seo = usePageSeo({
+  title: () => t('seo.bodies.title'),
+  description: () => t('seo.bodies.description'),
+  keywords: () => t('seo.bodies.keywords'),
+  ogImage: () => t('seo.bodies.ogImage')
+})
+
+const articleSchema = computed(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: page.value?.title1 || t('seo.bodies.title'),
+  description: t('seo.bodies.description'),
+  inLanguage: seo.pageLanguage.value,
+  mainEntityOfPage: seo.canonicalUrl.value,
+  image: seo.ogImageUrl.value,
+  author: {
+    '@type': 'Person',
+    name: t('seo.person.name')
+  }
+}))
+const breadcrumbSchema = computed(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: t('nav.home'),
+      item: seo.siteUrl.value
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: t('nav.reflections'),
+      item: `${seo.siteUrl.value}/reflexiones`
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: page.value?.title1 || t('seo.bodies.title'),
+      item: seo.canonicalUrl.value
+    }
+  ]
+}))
+const jsonLd = computed(() =>
+  JSON.stringify([articleSchema.value, breadcrumbSchema.value])
+)
+
+useHead({
+  script: [
+    {
+      key: 'ld-json-bodies',
+      type: 'application/ld+json',
+      children: jsonLd
+    }
+  ]
+})
 </script>
 
 <style scoped>
