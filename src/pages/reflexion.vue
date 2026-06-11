@@ -37,6 +37,7 @@ import { useI18n } from 'vue-i18n'
 import { useLocalePath } from '#i18n'
 import Navbar from '~/components/Navbar.vue'
 import { useContentData } from '~/composables/useContentData'
+import { usePageSeo } from '~/composables/usePageSeo'
 
 const { locale, t } = useI18n()
 const route = useRoute()
@@ -60,6 +61,89 @@ const articleSections = computed(() => {
   const sections = article.value?.sections || []
   if (sections.length) return sections
   return []
+})
+
+const articleCard = computed(() => {
+  const id = articleId.value
+  if (!id) return cards.value[0]
+  return cards.value.find((item) => item.id === id) || cards.value[0]
+})
+
+const articleDescription = computed(() => {
+  const excerpt = article.value?.excerpt || articleCard.value?.description || ''
+  if (excerpt) return excerpt
+  const firstParagraph = articleSections.value[0]?.paragraphs?.[0] || ''
+  return firstParagraph || t('seo.reflection.description')
+})
+
+const articleTitle = computed(() =>
+  article.value?.title
+    ? `${article.value.title} | ${t('seo.reflection.titleSuffix')}`
+    : t('seo.reflection.title')
+)
+
+const seo = usePageSeo({
+  title: articleTitle,
+  description: articleDescription,
+  keywords: () => t('seo.reflection.keywords'),
+  ogImage: () => articleCard.value?.image || t('seo.reflection.ogImage'),
+  noindex: true
+})
+
+const articleSchema = computed(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.value?.title || t('seo.reflection.title'),
+  description: articleDescription.value,
+  image: seo.ogImageUrl.value,
+  mainEntityOfPage: seo.canonicalUrl.value,
+  inLanguage: seo.pageLanguage.value,
+  author: {
+    '@type': 'Person',
+    name: t('seo.person.name')
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: t('seo.organization.name'),
+    url: seo.siteUrl.value
+  }
+}))
+const breadcrumbSchema = computed(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: t('nav.home'),
+      item: seo.siteUrl.value
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: t('nav.reflections'),
+      item: `${seo.siteUrl.value}/reflexiones`
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: article.value?.title || t('nav.reflections'),
+      item: seo.canonicalUrl.value
+    }
+  ]
+}))
+const jsonLd = computed(() =>
+  JSON.stringify([articleSchema.value, breadcrumbSchema.value])
+)
+
+useHead({
+  script: [
+    {
+      key: 'ld-json-reflection-article',
+      type: 'application/ld+json',
+      children: jsonLd
+    }
+  ]
 })
 
 </script>

@@ -203,12 +203,21 @@ import { computed, nextTick, onBeforeUnmount, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Navbar from '~/components/Navbar.vue'
 import ContactSection from '~/components/landing/ContactSection.vue'
+import { useContactLinks } from '~/composables/useContactLinks'
 import { useContentData } from '~/composables/useContentData'
+import { usePageSeo } from '~/composables/usePageSeo'
 import { getFormatSrcset, getImageSize, getImageSrcset } from '~/utils/imageSizes'
 
 const { locale, t } = useI18n()
 const { contentData } = useContentData(locale)
 const page = computed(() => contentData.value.about || { title: '', paragraphs: [], image: '' })
+const { contactLinks, sameAsLinks } = useContactLinks()
+const seo = usePageSeo({
+  title: () => t('seo.about.title'),
+  description: () => t('seo.about.description'),
+  keywords: () => t('seo.about.keywords'),
+  ogImage: () => t('seo.about.ogImage')
+})
 
 const heroImage = '/assets/campo_lilas.jpg'
 const heroSize = computed(() => getImageSize(heroImage))
@@ -216,13 +225,8 @@ const heroSrcset = computed(() => getImageSrcset(heroImage))
 const heroWebpSrcset = computed(() => getFormatSrcset(heroImage, 'webp'))
 const heroAvifSrcset = computed(() => getFormatSrcset(heroImage, 'avif'))
 
-const heroImageAlt = computed(() =>
-  locale.value === 'en' ? 'Lavender field' : 'Campo de lilas'
-)
-
-const portraitAlt = computed(() =>
-  locale.value === 'en' ? 'Professional portrait' : 'Retrato profesional'
-)
+const heroImageAlt = computed(() => t('alts.aboutHero'))
+const portraitAlt = computed(() => t('alts.aboutPortrait'))
 
 const portraitSize = computed(() => getImageSize(page.value?.image || ''))
 const portraitSrcset = computed(() => getImageSrcset(page.value?.image || ''))
@@ -245,30 +249,6 @@ const contactHeadline = computed(() => ({
   lead: t('landing.contactHeadline.lead'),
   accent: t('landing.contactHeadline.accent')
 }))
-
-const contactLinks = [
-  {
-    href: 'https://m.facebook.com/101364628375459?wtsid=rdr_0dPxI4AJkH3KylJhn',
-    icon: '/assets/facebook.svg',
-    alt: 'Facebook'
-  },
-  {
-    href: 'https://www.instagram.com/andrecreation_/',
-    icon: '/assets/instagram.svg',
-    alt: 'Instagram'
-  },
-  {
-    href: 'https://mail.google.com/mail/?view=cm&fs=1&to=crear.emotion.1998@gmail.com',
-    icon: '/assets/mail.svg',
-    alt: 'Email',
-    target: '_self'
-  },
-  {
-    href: 'https://wa.me/+573187392384',
-    icon: '/assets/whatsapp.svg',
-    alt: 'WhatsApp'
-  }
-]
 
 const educationItems = computed(() => page.value?.education || [])
 const experienceItems = computed(() => page.value?.experience || [])
@@ -302,6 +282,56 @@ const artTimelineItems = computed(() => {
       ...item,
       category: t('aboutPage.complementaryTitle')
     }))
+  ]
+})
+
+const personSchema = computed(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: t('seo.person.name'),
+  jobTitle: t('seo.person.jobTitle'),
+  description: t('seo.about.description'),
+  url: seo.siteUrl.value,
+  image: seo.ogImageUrl.value,
+  sameAs: sameAsLinks.value
+}))
+const aboutPageSchema = computed(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: t('seo.about.title'),
+  description: t('seo.about.description'),
+  url: seo.canonicalUrl.value,
+  inLanguage: seo.pageLanguage.value
+}))
+const breadcrumbSchema = computed(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: t('nav.home'),
+      item: seo.siteUrl.value
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: t('nav.about'),
+      item: seo.canonicalUrl.value
+    }
+  ]
+}))
+const jsonLd = computed(() =>
+  JSON.stringify([personSchema.value, aboutPageSchema.value, breadcrumbSchema.value])
+)
+
+useHead({
+  script: [
+    {
+      key: 'ld-json-about',
+      type: 'application/ld+json',
+      children: jsonLd
+    }
   ]
 })
 

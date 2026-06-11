@@ -9,7 +9,7 @@
           <source v-if="heroWebpSrcset" type="image/webp" :srcset="heroWebpSrcset" sizes="100vw">
           <img
             :src="heroImage"
-            alt="Collage artistico"
+            :alt="heroAlt"
             class="reflections-hero-image"
             loading="eager"
             decoding="async"
@@ -91,18 +91,28 @@ import { useI18n } from 'vue-i18n'
 import { useLocalePath } from '#i18n'
 import Navbar from '~/components/Navbar.vue'
 import ContactSection from '~/components/landing/ContactSection.vue'
+import { useContactLinks } from '~/composables/useContactLinks'
 import { useContentData } from '~/composables/useContentData'
+import { usePageSeo } from '~/composables/usePageSeo'
 import { getFormatSrcset, getImageSize, getImageSrcset } from '~/utils/imageSizes'
 
 const { locale, t } = useI18n()
 const localePath = useLocalePath()
 const { contentData } = useContentData(locale)
 const page = computed(() => contentData.value.reflections || { title: '', intro: '', cards: [] })
+const { contactLinks, sameAsLinks } = useContactLinks()
+const seo = usePageSeo({
+  title: () => t('seo.reflections.title'),
+  description: () => t('seo.reflections.description'),
+  keywords: () => t('seo.reflections.keywords'),
+  ogImage: () => t('seo.reflections.ogImage')
+})
 const heroImage = '/assets/DKS2.jpg'
 const heroSize = computed(() => getImageSize(heroImage))
 const heroSrcset = computed(() => getImageSrcset(heroImage))
 const heroWebpSrcset = computed(() => getFormatSrcset(heroImage, 'webp'))
 const heroAvifSrcset = computed(() => getFormatSrcset(heroImage, 'avif'))
+const heroAlt = computed(() => t('alts.reflectionsHero'))
 
 const heroIntro = computed(() => {
   const intro = page.value?.intro || ''
@@ -131,32 +141,62 @@ const contactHeadline = computed(() => ({
   accent: t('landing.contactHeadline.accent')
 }))
 
-const contactLinks = [
-  {
-    href: 'https://m.facebook.com/101364628375459?wtsid=rdr_0dPxI4AJkH3KylJhn',
-    icon: '/assets/facebook.svg',
-    alt: 'Facebook'
-  },
-  {
-    href: 'https://www.instagram.com/andrecreation_/',
-    icon: '/assets/instagram.svg',
-    alt: 'Instagram'
-  },
-  {
-    href: 'https://mail.google.com/mail/?view=cm&fs=1&to=crear.emotion.1998@gmail.com',
-    icon: '/assets/mail.svg',
-    alt: 'Email',
-    target: '_self'
-  },
-  {
-    href: 'https://wa.me/+573187392384',
-    icon: '/assets/whatsapp.svg',
-    alt: 'WhatsApp'
-  }
-]
-
 const getSize = (src) => getImageSize(src)
 const getSrcset = (src) => getImageSrcset(src)
 const getWebp = (src) => getFormatSrcset(src, 'webp')
 const getAvif = (src) => getFormatSrcset(src, 'avif')
+
+const personSchema = computed(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: t('seo.person.name'),
+  jobTitle: t('seo.person.jobTitle'),
+  description: t('seo.reflections.description'),
+  url: seo.siteUrl.value,
+  sameAs: sameAsLinks.value
+}))
+const collectionSchema = computed(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: t('seo.reflections.title'),
+  description: t('seo.reflections.description'),
+  url: seo.canonicalUrl.value,
+  inLanguage: seo.pageLanguage.value,
+  hasPart: reflectionCards.value.map((card) => ({
+    '@type': 'Article',
+    name: card.title,
+    url: `${seo.siteUrl.value}${card.to.path}${card.to.query?.id ? `?id=${card.to.query.id}` : ''}`
+  }))
+}))
+const breadcrumbSchema = computed(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: t('nav.home'),
+      item: seo.siteUrl.value
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: t('nav.reflections'),
+      item: seo.canonicalUrl.value
+    }
+  ]
+}))
+const jsonLd = computed(() =>
+  JSON.stringify([personSchema.value, collectionSchema.value, breadcrumbSchema.value])
+)
+
+useHead({
+  script: [
+    {
+      key: 'ld-json-reflections',
+      type: 'application/ld+json',
+      children: jsonLd
+    }
+  ]
+})
 </script>

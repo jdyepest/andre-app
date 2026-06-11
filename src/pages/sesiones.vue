@@ -201,46 +201,21 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Navbar from '~/components/Navbar.vue'
 import ContactSection from '~/components/landing/ContactSection.vue'
+import { useContactLinks } from '~/composables/useContactLinks'
 import { useContentData } from '~/composables/useContentData'
+import { usePageSeo } from '~/composables/usePageSeo'
 import { getFormatSrcset, getImageSize, getImageSrcset } from '~/utils/imageSizes'
 
-const { locale, t } = useI18n()
-const route = useRoute()
+const { locale, t, tm, rt } = useI18n()
 const { contentData } = useContentData(locale)
 const page = computed(() => contentData.value.sessions || {})
+const { contactLinks, sameAsLinks } = useContactLinks()
 
-const seoSiteUrl = computed(() => t('seo.siteUrl'))
-const seoSiteName = computed(() => t('seo.siteName'))
-const seoTitle = computed(() => t('seo.sessions.title'))
-const seoDescription = computed(() => t('seo.sessions.description'))
-const seoKeywords = computed(() => t('seo.sessions.keywords'))
-const ogImagePath = computed(() => t('seo.sessions.ogImage'))
-const canonicalUrl = computed(() => `${seoSiteUrl.value}${route.path}`)
-const ogImageUrl = computed(() =>
-  ogImagePath.value.startsWith('http') ? ogImagePath.value : `${seoSiteUrl.value}${ogImagePath.value}`
-)
-
-useSeoMeta({
-  title: () => seoTitle.value,
-  description: () => seoDescription.value,
-  ogTitle: () => seoTitle.value,
-  ogDescription: () => seoDescription.value,
-  ogType: () => t('seo.ogType'),
-  ogUrl: () => canonicalUrl.value,
-  ogImage: () => ogImageUrl.value,
-  ogSiteName: () => seoSiteName.value,
-  twitterCard: () => t('seo.twitterCard'),
-  twitterTitle: () => seoTitle.value,
-  twitterDescription: () => seoDescription.value,
-  twitterImage: () => ogImageUrl.value
-})
-
-useHead({
-  link: [{ rel: 'canonical', href: canonicalUrl }],
-  meta: [
-    { name: 'keywords', content: seoKeywords },
-    { name: 'robots', content: () => t('seo.robots') }
-  ]
+const seo = usePageSeo({
+  title: () => t('seo.sessions.title'),
+  description: () => t('seo.sessions.description'),
+  keywords: () => t('seo.sessions.keywords'),
+  ogImage: () => t('seo.sessions.ogImage')
 })
 
 const heroAlt = computed(() => t('alts.sessionsHero'))
@@ -269,69 +244,128 @@ const contactHeadline = computed(() => ({
   accent: t('landing.contactHeadline.accent')
 }))
 
-const contactLinks = computed(() => [
-  {
-    href: 'https://m.facebook.com/101364628375459?wtsid=rdr_0dPxI4AJkH3KylJhn',
-    icon: '/assets/facebook.svg',
-    alt: t('alts.socialFacebook')
-  },
-  {
-    href: 'https://www.instagram.com/andrecreation_/',
-    icon: '/assets/instagram.svg',
-    alt: t('alts.socialInstagram')
-  },
-  {
-    href: 'https://mail.google.com/mail/?view=cm&fs=1&to=crear.emotion.1998@gmail.com',
-    icon: '/assets/mail.svg',
-    alt: t('alts.socialEmail'),
-    target: '_self'
-  },
-  {
-    href: 'https://wa.me/+573187392384',
-    icon: '/assets/whatsapp.svg',
-    alt: t('alts.socialWhatsApp')
-  }
-])
-
-const sameAsLinks = computed(() => contactLinks.value.map((link) => link.href))
 const personSchema = computed(() => ({
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: t('seo.person.name'),
   jobTitle: t('seo.person.jobTitle'),
-  description: seoDescription.value,
-  url: seoSiteUrl.value,
-  image: ogImageUrl.value,
+  description: t('seo.sessions.description'),
+  url: seo.siteUrl.value,
+  image: seo.ogImageUrl.value,
+  sameAs: sameAsLinks.value
+}))
+const localBusinessSchema = computed(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: t('seo.organization.name'),
+  description: t('seo.organization.description'),
+  serviceType: t('seo.sessions.serviceType'),
+  url: seo.siteUrl.value,
+  image: seo.ogImageUrl.value,
+  telephone: t('seo.organization.telephone'),
+  email: t('seo.organization.email'),
+  priceRange: t('seo.organization.priceRange'),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: t('seo.organization.city'),
+    addressRegion: t('seo.organization.region'),
+    addressCountry: t('seo.organization.country')
+  },
+  areaServed: [
+    {
+      '@type': 'City',
+      name: t('seo.organization.city')
+    },
+    {
+      '@type': 'Country',
+      name: t('seo.organization.countryLabel')
+    }
+  ],
   sameAs: sameAsLinks.value
 }))
 const serviceSchema = computed(() => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: seoTitle.value,
+  name: t('seo.sessions.title'),
   serviceType: t('seo.sessions.serviceType'),
-  description: seoDescription.value,
+  description: t('seo.sessions.description'),
+  areaServed: {
+    '@type': 'City',
+    name: t('seo.organization.city')
+  },
   provider: {
-    '@type': 'Person',
-    name: t('seo.person.name'),
-    jobTitle: t('seo.person.jobTitle'),
-    url: seoSiteUrl.value
+    '@type': 'ProfessionalService',
+    name: t('seo.organization.name'),
+    url: seo.siteUrl.value
   }
 }))
+const sessionFaqItems = computed(() => {
+  const faq = tm('seo.sessions.faq')
+  if (!Array.isArray(faq)) return []
+  return faq
+    .map((item) => ({
+      question: rt(item?.question || ''),
+      answer: rt(item?.answer || '')
+    }))
+    .filter((item) => item.question && item.answer)
+})
+const faqSchema = computed(() => {
+  if (!sessionFaqItems.value.length) return null
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: sessionFaqItems.value.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer
+      }
+    }))
+  }
+})
 const webpageSchema = computed(() => ({
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: seoTitle.value,
-  description: seoDescription.value,
-  url: canonicalUrl.value,
-  inLanguage: locale.value,
+  name: t('seo.sessions.title'),
+  description: t('seo.sessions.description'),
+  url: seo.canonicalUrl.value,
+  inLanguage: seo.pageLanguage.value,
   isPartOf: {
     '@type': 'WebSite',
-    name: seoSiteName.value,
-    url: seoSiteUrl.value
+    name: seo.siteName.value,
+    url: seo.siteUrl.value
   }
 }))
+const breadcrumbSchema = computed(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: t('nav.home'),
+      item: seo.siteUrl.value
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: t('nav.sessions'),
+      item: seo.canonicalUrl.value
+    }
+  ]
+}))
 const jsonLd = computed(() =>
-  JSON.stringify([personSchema.value, serviceSchema.value, webpageSchema.value])
+  JSON.stringify(
+    [
+      personSchema.value,
+      localBusinessSchema.value,
+      serviceSchema.value,
+      webpageSchema.value,
+      breadcrumbSchema.value,
+      faqSchema.value
+    ].filter(Boolean)
+  )
 )
 
 useHead({

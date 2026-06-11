@@ -27,17 +27,98 @@
       "jobTitle": "Psicóloga clínica"
     },
     "home": {
-      "title": "Psicóloga en Cali | Psicoterapia psicoanalítica y online | Andrea Narváez",
-      "description": "Psicóloga con enfoque psicoanalítico y de género. Terapia presencial en Cali y online para acompañar ansiedad, duelos, vínculos y procesos de vida.",
-      "keywords": "psicóloga Cali, psicoterapia psicoanalítica, terapia online, terapia presencial, salud mental, ansiedad, duelo, autoestima, terapia de pareja",
-      "ogImage": "/assets/therapy.jpg"
+      "title": "Psicóloga en Cali | Psicoterapia psicoanalítica presencial y online | Andrea Narváez",
+      "description": "Psicóloga clínica en Cali con enfoque psicoanalítico y de género. Agenda citas de psicología en Cali o sesiones online para ansiedad, duelo, pareja y procesos de vida.",
+      "keywords": "psicóloga en Cali, psicologa cali, psicólogo en Cali, psicologo en cali, psicoanálisis Cali, psicoanalisis cali, citas de psicología en Cali, citas psicologia en cali, terapia psicológica Cali, psicoterapia Cali",
+      "ogImage": "/assets/therapy.jpg",
+      "faq": [
+        {
+          "question": "¿Atiendes como psicóloga en Cali de forma presencial?",
+          "answer": "Sí. Atiendo sesiones presenciales en consultorio en Cali y también ofrezco modalidad virtual para pacientes dentro y fuera de Colombia."
+        },
+        {
+          "question": "¿Ofreces sesiones para quienes buscan psicólogo en Cali con enfoque psicoanalítico?",
+          "answer": "Trabajo desde la psicoterapia psicoanalítica para acompañar ansiedad, duelo, conflictos de pareja, decisiones de vida y procesos de autoconocimiento."
+        },
+        {
+          "question": "¿Cómo puedo agendar citas de psicología en Cali?",
+          "answer": "Puedes escribir por WhatsApp para agendar una primera sesión, revisar disponibilidad y resolver dudas sobre modalidad presencial u online."
+        }
+      ]
     },
     "sessions": {
-      "title": "Sesiones de terapia | Presencial y online en Cali | Andrea Narváez",
-      "description": "Sesiones de psicoterapia psicoanalítica personalizadas, con horarios flexibles. Acompañamiento en ansiedad, estrés, duelo, relaciones y decisiones de vida.",
-      "keywords": "sesiones de terapia, psicoterapia Cali, terapia online Colombia, terapia presencial Cali, psicoanálisis, ansiedad, estrés, duelo",
+      "title": "Citas de psicología en Cali | Terapia presencial y online | Andrea Narváez",
+      "description": "Agenda citas de psicología en Cali con enfoque psicoanalítico. Atención presencial en Cali y sesiones online con horarios flexibles y acompañamiento clínico personalizado.",
+      "keywords": "citas psicología en Cali, citas de psicología en Cali, psicóloga Cali, psicologo en cali, psicoanálisis Cali, terapia presencial Cali, terapia online Colombia, psicoterapia psicoanalítica",
       "serviceType": "Psicoterapia psicoanalítica",
-      "ogImage": "/assets/imagen_sesiones_3.jpg"
+      "ogImage": "/assets/imagen_sesiones_3.jpg",
+      "faq": [
+        {
+          "question": "¿Dónde atiendes las citas de psicología en Cali?",
+          "answer": "Las sesiones presenciales se realizan en Cali en un espacio privado, tranquilo y seguro. También puedes tomar la sesión de forma virtual."
+        },
+        {
+          "question": "¿Puedo tomar terapia online si estoy fuera de Cali?",
+          "answer": "Sí. Brindo acompañamiento online para personas en otras ciudades de Colombia y en el exterior, manteniendo el mismo encuadre clínico."
+        },
+        {
+          "question": "¿Trabajas desde psicoanálisis en Cali?",
+          "answer": "Sí. El proceso se desarrolla con enfoque psicoanalítico, adaptado a cada persona y su momento vital, sin intervenciones estandarizadas."
+        },
+        {
+          "question": "¿Cómo agendo mi primera sesión?",
+          "answer": "Escríbeme por WhatsApp para coordinar disponibilidad, modalidad y tarifa. Allí definimos la fecha de inicio de tu proceso terapéutico."
+        }
+      ]
+    },
+    "defaultOgImage": "/assets/therapy.jpg",
+    "organization": {
+      "name": "CreartTerapia",
+      "description": "Psicoterapia psicoanalítica presencial en Cali y online para adultos, adolescentes y parejas.",
+      "telephone": "+57 318 739 2384",
+      "email": "crear.emotion.1998{'@'}gmail.com",
+      "city": "Cali",
+      "region": "Valle del Cauca",
+      "country": "CO",
+      "countryLabel": "Colombia",
+      "priceRange": "$$"
+    },
+    "about": {
+      "title": "Acerca de mi | Psicóloga clínica y psicoanalítica en Cali | Andrea Narváez",
+      "description": "Conoce la trayectoria clínica, formación y experiencia de Andrea Narváez, psicóloga clínica en Cali con enfoque psicoanalítico y perspectiva de género.",
+      "keywords": "psicóloga clínica Cali, psicóloga psicoanalítica Cali, experiencia psicóloga Cali, formación psicología clínica Cali",
+      "ogImage": "/assets/andre_pintura.jpg"
+    },
+    "reflections": {
+      "title": "Reflexiones de psicología y psicoanálisis | Andrea Narváez",
+      "description": "Lecturas y reflexiones sobre psicología, cuerpo, deseo y psicoanálisis desde una mirada clínica y sensible en contexto latinoamericano.",
+      "keywords": "reflexiones psicología, reflexiones psicoanálisis, artículos psicología Cali, salud mental y psicoanálisis",
+      "ogImage": "/assets/DKS2.jpg"
+    },
+    "reflection": {
+      "title": "Reflexión clínica | Andrea Narváez",
+      "titleSuffix": "Reflexión clínica",
+      "description": "Texto de reflexión clínica y psicoanalítica sobre experiencia subjetiva, cuerpo, vínculos y malestar contemporáneo.",
+      "keywords": "reflexión clínica, artículo psicoanálisis, psicología clínica Cali",
+      "ogImage": "/assets/refle3.jpg"
+    },
+    "bodies": {
+      "title": "El cuerpo y sus matices | Reflexión psicoanalítica",
+      "description": "Reflexión sobre cuerpo, subjetividad y deseo desde el psicoanálisis, con una lectura clínica sobre malestar y experiencia emocional.",
+      "keywords": "cuerpo y psicoanálisis, psicología del cuerpo, reflexión psicoanalítica Cali",
+      "ogImage": "/assets/refle3.jpg"
+    },
+    "control": {
+      "title": "El control | Reflexión psicológica y psicoanalítica",
+      "description": "Reflexión clínica sobre la necesidad de control, la exigencia y el vínculo con las emociones en la vida cotidiana.",
+      "keywords": "control emocional, reflexión psicológica, psicoanálisis y control",
+      "ogImage": "/assets/refle3.jpg"
+    },
+    "carta": {
+      "title": "Carta al psicoanálisis | Andrea Narváez",
+      "description": "Carta y reflexión personal sobre el lugar del psicoanálisis en la escucha clínica, la palabra y el proceso terapéutico.",
+      "keywords": "carta al psicoanálisis, psicoanálisis en Cali, escritura clínica",
+      "ogImage": "/assets/reflection.jpg"
     }
   },
   "alts": {
@@ -52,7 +133,10 @@
     "socialFacebook": "Facebook",
     "socialInstagram": "Instagram",
     "socialEmail": "Correo electrónico",
-    "socialWhatsApp": "WhatsApp"
+    "socialWhatsApp": "WhatsApp",
+    "aboutHero": "Campo de lilas en Cali",
+    "aboutPortrait": "Retrato profesional de Andrea Narváez",
+    "reflectionsHero": "Collage artístico para reflexiones de psicoanálisis"
   },
   "landing": {
     "heroKicker": "Psicologia · Psicoanalisis · Bienestar",
